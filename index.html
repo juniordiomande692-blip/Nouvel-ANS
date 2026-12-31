@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071326">
+    <title>Une surprise pour 2027</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+
+  <body>
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <audio id="ambience" src="3XDAVSRECONNAISSANCE ( CLIP OFFICIEL).mp3" loop preload="metadata"></audio>
+    <button id="music-toggle" class="music-toggle" type="button" aria-label="Activer la musique" aria-pressed="false">
+      <span class="music-icon" aria-hidden="true">♫</span>
+      <span id="music-label">Musique</span>
+    </button>
+
+    <main class="shell">
+      <header>
+        <a class="brand" href="#">
+          <span aria-hidden="true">✳</span>
+          UN MOT POUR <b>2027</b>
+        </a>
+        <small>Une attention, juste pour toi</small>
+      </header>
+
+      <section id="welcome" class="screen active">
+        <p class="eyebrow">— AVANT DE COMMENCER —</p>
+
+        <div class="year">
+          <small>BONNE ANNÉE</small>
+          <strong>20<span>27</span></strong>
+          <em>Un nouveau chapitre commence</em>
+        </div>
+
+        <p class="kicker">Psst… une petite surprise t'attend.</p>
+        <h1>Cette nouvelle année<br><i>commence avec toi.</i></h1>
+        <p class="sub">Entre ton prénom pour découvrir ton message de vœux.</p>
+
+        <form id="entry">
+          <label for="name">Entrez votre prénom SVP !</label>
+          <input id="name" maxlength="40" autocomplete="given-name" placeholder="Ton prénom…" required>
+
+          <label class="consent" for="consent">
+            <input id="consent" type="checkbox" required>
+            <span>
+              J'accepte
+              uniquement pour savoir que le message a été reçu.
+            </span>
+          </label>
+
+          <button class="primary" type="submit">
+            Découvrir ma surprise <b aria-hidden="true">↗</b>
+          </button>
+          <p id="entry-status" class="status" aria-live="polite"></p>
+        </form>
+
+        <p class="footnote">
+          Aucun mot en retour n'est obligatoire. Tu peux simplement profiter de la surprise.
+        </p>
+      </section>
+
+      <section id="message" class="screen" hidden>
+        <p class="eyebrow">✦ &nbsp; UNE PENSÉE POUR TOI &nbsp; ✦</p>
+        <p id="visit-status" class="status visit-status" aria-live="polite"></p>
+
+        <article class="letter">
+          <small>1er JANVIER 2027 · NOUVEAU DÉPART</small>
+          <h2 id="message-title">
+            <span id="message-name"></span><span class="typing-cursor" aria-hidden="true"></span>
+          </h2>
+          <div class="rule"></div>
+          <div id="typed-message" class="typed-message" aria-live="polite"></div>
+        </article>
+
+        <button id="skip-type" class="text-button skip-type" type="button">
+          Afficher le message entier
+        </button>
+
+        <form id="reply">
+          <label for="reply-text">
+            Un petit mot en retour ? <span>(facultatif)</span>
+          </label>
+          <textarea id="reply-text" maxlength="500" rows="3" placeholder="Un vœu, un mot, une pensée…"></textarea>
+          <button class="primary reply-submit" type="submit">Envoyer mon mot <b aria-hidden="true">↗</b></button>
+          <p id="reply-status" class="status" aria-live="polite"></p>
+        </form>
+
+        <button id="launch" class="primary" type="button" disabled>
+          Voir le ciel s'illuminer <b aria-hidden="true">✦</b>
+        </button>
+        <button id="skip" class="text-button" type="button">Passer cette étape</button>
+      </section>
+
+      <section id="spectacle" class="screen spectacle" hidden aria-label="Spectacle de feux d'artifice">
+        <div class="spectacle-heading">
+          <p class="eyebrow">LE COMPTE À REBOURS DE 2027</p>
+          <p id="spectacle-time" class="spectacle-time" aria-live="off">0:30</p>
+        </div>
+        <div class="progress-track" aria-label="Progression du spectacle">
+          <span id="spectacle-progress"></span>
+        </div>
+      </section>
+
+      <section id="finale" class="screen finale" hidden>
+        <p class="eyebrow">À UNE ANNÉE PLEINE DE POSSIBLES</p>
+        <h2>
+          <span id="final-greeting">BONNE ANNÉE</span><br>
+          <strong id="final-year">2027</strong>
+          <span id="final-name" class="final-name"></span>
+        </h2>
+        <p class="sub" id="final-wish">
+          MON BON ANNÉE L'ARGENT  😁😊.
+        </p>
+        <button id="replay" class="outline" type="button">
+          Relancer les feux d'artifice ↻
+        </button>
+        <em>Avec toute mon affection.</em>
+      </section>
+
+      <footer>
+        FAIT AVEC LE CŒUR <span>·</span> ÉDITION 2027
+      </footer>
+    </main>
+  </body>
+</html>
